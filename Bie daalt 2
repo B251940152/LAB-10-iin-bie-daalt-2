@@ -1,0 +1,67 @@
+class Creator {
+    protected String channelName;
+    protected int followers;
+
+    public Creator(String channelName, int followers) {
+        this.channelName = channelName;
+        this.followers = followers;
+    }
+
+    protected void showBaseStats() {
+        System.out.println("Suvgiin ner: " + channelName);
+        System.out.println("Dagagchdiin too: " + followers);
+    }
+    protected void prepareContent() {
+        System.out.println(channelName + " Shine content hiij bna...");
+    }
+}
+
+class YouTuber extends Creator {
+    
+    private String videoResolution;
+    public YouTuber(String name, int followers, String resolution) {
+        super(name, followers); 
+        this.videoResolution = resolution;
+    }
+
+    private void editVideo() {
+        System.out.println("Bichlegiig " + videoResolution + " chanartai evluulj bna.");
+    }
+
+    public void displayChannelInfo() {
+        System.out.println("--- YouTube suvgiin medeelel ---");
+        showBaseStats(); 
+        editVideo();      
+        prepareContent();
+    }
+}
+
+class Podcaster extends Creator {
+    private String microphoneModel;
+
+    public Podcaster(String name, int followers, String mic) {
+        super(name, followers);
+        this.microphoneModel = mic;
+    }
+
+    private void recordAudio() {
+        System.out.println(microphoneModel + " Mic ashiglaj hooloi bichij bna.");
+    }
+
+    public void displayPodcastInfo() {
+        System.out.println("Podcast suvgiin medeelel");
+        showBaseStats();
+        recordAudio();
+        prepareContent();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        YouTuber myYouTube = new YouTuber("Ireeduigiin vlog", 55000, "4K UHD");
+        myYouTube.displayChannelInfo();
+        System.out.println(); 
+        Podcaster myPodcast = new Podcaster("Ireedui-iin", 12000, "Shure SM7B");
+        myPodcast.displayPodcastInfo();
+    }
+}
